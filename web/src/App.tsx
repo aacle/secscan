@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { scanDomain, ScanError, type ProgressEvent } from "./api";
 import type { Report, ScanOptions } from "./types";
 import ReportCard from "./components/ReportCard";
-import { ArrowRightIcon, CheckIcon, GlobeIcon, ShieldIcon } from "./icons";
+import { ArrowRightIcon, CheckIcon, GlobeIcon } from "./icons";
 
 const HISTORY_KEY = "secscan-history-v1";
 // Mirrors the backend category order (scan.py CORE + EXTENDED).
@@ -85,6 +85,14 @@ export default function App() {
   const [elapsed, setElapsed] = useState(0);
   const [scanUi, setScanUi] = useState<ScanUi | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
+  const [navScrolled, setNavScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setNavScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const resultRef = useRef<HTMLDivElement>(null);
   const gotRealEvent = useRef(false);
   const lastAttempt = useRef<{ target: string } | null>(null);
@@ -220,17 +228,31 @@ export default function App() {
 
   return (
     <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true"><ShieldIcon width={18} height={18} /></span>
-          secscan
-        </div>
+      <div className="page-grid" aria-hidden="true">
+        <div className="page-grid-inner" />
+      </div>
+      <header className={`topbar${navScrolled ? " scrolled" : ""}`}>
+        <div className="brand">secscan</div>
         <span className="version-tag">free website security audit</span>
       </header>
 
       <main>
         <div className={`hero${report ? " compact" : ""}`}>
-          <h1>{report ? "Check another site" : "How secure is your website?"}</h1>
+          <p className={`hero-badge${loading ? " busy" : ""}`} id="scan-status">
+            <span className="live-dot" aria-hidden="true" />
+            {loading ? "Scanning — progress below" : "80+ passive checks · usually 5–30 seconds"}
+          </p>
+          <h1>
+            {report ? (
+              "Check another site"
+            ) : (
+              <>
+                How secure is
+                <br />
+                <em>your website?</em>
+              </>
+            )}
+          </h1>
           <p className="sub">
             Paste a domain and get an instant grade across headers, TLS, DNS, email, cookies and more —
             with the exact fixes to improve it.
@@ -303,10 +325,6 @@ export default function App() {
             {options.active && (
               <p className="active-note">Active probes on — only scan sites you own or are authorised to test.</p>
             )}
-
-            <p className="scan-status" id="scan-status">
-              {loading ? "Scanning — progress below." : "80+ passive checks · usually 5–30 seconds"}
-            </p>
           </form>
 
           {loading && scanUi && (
@@ -418,7 +436,7 @@ export default function App() {
         </div>
 
         {report && (
-          <div ref={resultRef}>
+          <div ref={resultRef} className="card-stage">
             <ReportCard key={`${report.host}-${report.scanned_at}`} report={report} />
           </div>
         )}
@@ -431,8 +449,11 @@ export default function App() {
           Only scan sites you own or are authorised to test.
         </p>
         <p>
-          Powered by the <code>secscan</code> engine · same checks as the CLI:{" "}
-          <code>secscan your-domain.com</code>
+          Powered by{" "}
+          <a href="https://vulncure.com" target="_blank" rel="noopener noreferrer">
+            Vulncure
+          </a>{" "}
+          · same checks as the CLI: <code>secscan your-domain.com</code>
         </p>
       </footer>
     </div>
