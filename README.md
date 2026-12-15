@@ -1,5 +1,9 @@
 # secscan
 
+[![CI](https://github.com/aacle/secscan/actions/workflows/ci.yml/badge.svg)](https://github.com/aacle/secscan/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+
 **A website security audit anyone can run.** Point it at a domain and it checks
 ~50 things — HTTPS, TLS, HTTP headers, DNS, email spoofing protection, cookies,
 ports, information leaks — then grades the site **0–100** and tells you, in
