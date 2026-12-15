@@ -29,6 +29,15 @@ database ports). Advanced hardening is still reported, but as ungraded
 *optional tips* — so a well-run site scores A/A+, and a neglected one doesn't
 hide behind an inflated average.
 
+## The audit in action
+
+<p align="center">
+  <a href="docs/screenshots/ui-1.png"><img src="docs/screenshots/ui-1.png" width="49%" alt="secscan screenshot 1" /></a>
+  <a href="docs/screenshots/ui-2.png"><img src="docs/screenshots/ui-2.png" width="49%" alt="secscan screenshot 2" /></a><br/>
+  <a href="docs/screenshots/ui-3.png"><img src="docs/screenshots/ui-3.png" width="49%" alt="secscan screenshot 3" /></a>
+  <a href="docs/screenshots/ui-4.png"><img src="docs/screenshots/ui-4.png" width="49%" alt="secscan screenshot 4" /></a>
+</p>
+
 ## Setup
 
 ### 1. Run it in 10 seconds — no install, no dependencies
