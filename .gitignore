@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Node / web frontend
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+*.local
+
+# Scan output / review artifacts
+*.json.report
+reports/
+.impeccable/
+
+# Editors & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

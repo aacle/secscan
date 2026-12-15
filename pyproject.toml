@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secscan"
+version = "0.1.0"
+description = "Website security audit CLI — grades a domain across HTTP, TLS, DNS, email, cookie and more"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+# Best-in-class libraries per subsystem; every one has a stdlib fallback in code,
+# so `PYTHONPATH=src python3 -m secscan` still works on a bare interpreter.
+dependencies = [
+    "dnspython>=2.4",
+    "cryptography>=41",
+    "beautifulsoup4>=4.12",
+    "publicsuffix2>=1.0",
+]
+
+[project.optional-dependencies]
+# --deep TLS scanning (SSLyze is AGPL; kept optional/external by design)
+deep = ["sslyze>=6.0"]
+# Web frontend API (secscan-serve / uvicorn secscan.api:app)
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+secscan = "secscan.cli:main"
+secscan-serve = "secscan.api:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
